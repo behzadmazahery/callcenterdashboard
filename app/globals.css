@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
+/* Basic dashboard styles (lightweight, overrides tailwind utilities if present) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --cc-bg: #f8fafc;
+    --cc-panel: #ffffff;
+    --cc-accent: #2563eb;
+    --cc-muted: #6b7280;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body,
+#root {
+    height: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.cc-app {
+    min-height: 100vh;
+    background: var(--cc-bg);
+    color: #0f172a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.cc-header {
+    background: var(--cc-panel);
+    border-bottom: 1px solid #e6edf7;
+    padding: 12px 20px;
+}
+
+.cc-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cc-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cc-search {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb
+}
+
+.cc-body {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.cc-sidebar {
+    width: 180px;
+    background: var(--cc-panel);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.cc-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cc-sidebar li {
+    padding: 8px 6px;
+    border-radius: 6px;
+    cursor: default;
+    color: var(--cc-muted);
+}
+
+.cc-sidebar li.active {
+    color: var(--cc-accent);
+    font-weight: 600;
+}
+
+.cc-main {
+    flex: 1;
+    display: block;
+}
+
+.cc-top {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px
+}
+
+.cc-metrics {
+    display: flex;
+    gap: 12px;
+    flex: 1
+}
+
+.cc-metric-card {
+    background: var(--cc-panel);
+    padding: 12px;
+    border-radius: 8px;
+    min-width: 120px;
+    box-shadow: 0 1px 2px rgba(2, 6, 23, 0.04)
+}
+
+.cc-metric-label {
+    color: var(--cc-muted);
+    font-size: 12px
+}
+
+.cc-metric-value {
+    font-size: 20px;
+    font-weight: 700
+}
+
+.cc-metric-delta {
+    font-size: 12px;
+    color: var(--cc-muted)
+}
+
+.cc-chart-card {
+    background: var(--cc-panel);
+    padding: 12px;
+    border-radius: 8px;
+    width: 340px
+}
+
+.cc-chart {
+    display: block;
+}
+
+.cc-section {
+    background: var(--cc-panel);
+    padding: 12px;
+    border-radius: 8px
+}
+
+.cc-calls {
+    overflow: auto
+}
+
+.cc-table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+.cc-table th {
+    text-align: left;
+    padding: 8px 6px;
+    color: var(--cc-muted);
+    font-size: 13px
+}
+
+.cc-table td {
+    padding: 8px 6px;
+    border-top: 1px solid #eef2f7;
+}
+
+.cc-chart-empty {
+    color: var(--cc-muted);
+    padding: 12px
 }
